@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B3D22">
+<meta name="description" content="TSOME NE NYO : feuilles GROUPE 1 à 9, tirage officiel, grilles gagnantes et compteurs des pivots. LOME-TOGO.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TSOME NE NYO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>TSOME NE NYO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: neuf gros boutons numérotés en haut, puis la feuille générée telle qu'elle apparaît dans Excel : un tableau par pivot, huit blocs de grilles côte à côte. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --surface2:#E3E9ED; --fg:#12202A; --muted:#566874; --line:#C9D4DA;
+  --cold:#2F6FA8; --on-cold:#FFFFFF;
+  --accent:#0A6B6B; --accent-fg:#FFFFFF; --pivot:#0A6B6B; --pivot-bg:#D6EBEA; --hit:#F2B33D; --on-hit:#1B1405; --bad:#B3261E; --gold:#B07A00;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E161C; --surface:#16222A; --surface2:#1D2B35; --fg:#E6EEF2; --muted:#93A4AF; --line:#2B3C47;
+  --accent:#4FC3B8; --accent-fg:#06201E; --pivot:#4FC3B8; --pivot-bg:#17393A; --hit:#E7A93B; --on-hit:#1B1405; --bad:#FF8A80; --gold:#FFD34D; --cold:#6BA8E0; --on-cold:#08141F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161C; --surface:#16222A; --surface2:#1D2B35; --fg:#E6EEF2; --muted:#93A4AF; --line:#2B3C47;
+  --accent:#4FC3B8; --accent-fg:#06201E; --pivot:#4FC3B8; --pivot-bg:#17393A; --hit:#E7A93B; --on-hit:#1B1405; --bad:#FF8A80; --gold:#FFD34D; --cold:#6BA8E0; --on-cold:#08141F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 14px/1.5 var(--f-body);
+  padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font:500 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* Bandeau d'entête : rouge profond du logo, nom en dégradé doré. Même look en thème clair et sombre. */
+header.brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:16px;padding:16px 22px;border-radius:14px;
+  background:radial-gradient(120% 160% at 0% 0%,#14663A 0%,#0B3D22 55%,#062514 100%);border:1px solid #C99700;box-shadow:0 0 0 3px #0B3D22,0 0 0 4px #E0B33A55}
+.logo{flex:none;width:96px;height:96px;border-radius:50%;display:block}
+.bname{flex:1 1 260px;min-width:0}
+h1{margin:0;font:700 40px/1.05 var(--f-display);letter-spacing:.02em;color:#F2B705;
+  background:linear-gradient(180deg,#FFF0B3 0%,#F7C71E 45%,#C99700 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;overflow-wrap:anywhere}
+.bname .tag{margin-top:6px;font:500 12px/1.4 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#F1D98E}
+.addr{font-style:normal;display:flex;flex-direction:column;gap:2px;font:500 14px/1.45 var(--f-mono);color:#F6E3B0;text-align:right}
+.addr .city{font:600 14px/1.45 var(--f-body);letter-spacing:.12em;color:#F7C71E;margin-top:2px}
+.intro{margin:14px 0 14px}
+@media (max-width:640px){.addr{text-align:left;flex:1 1 100%}}
+h2{font:600 20px/1.2 var(--f-display);margin:0}
+h3{font:600 14px/1.2 var(--f-body);margin:0}
+.note{color:var(--muted);font-size:13px;max-width:70ch}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.gb{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:60px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:600 14px var(--f-body)}
+.gb .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--surface2);font:600 17px var(--f-mono)}
+.gb small{display:block;font:400 11px var(--f-body);color:var(--muted);margin-top:2px}
+.gb[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.gb[aria-pressed=true] .n{background:rgba(255,255,255,.22);color:inherit}
+.gb[aria-pressed=true] small{color:inherit;opacity:.85}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:14px}
+.row2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+button.act{font:500 13px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;min-height:38px}
+button.alt{font:500 13px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 14px;min-height:38px}
+.nums{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.nums span{font:500 12px var(--f-mono);min-width:30px;text-align:center;padding:3px 0;border-radius:4px;background:var(--surface2);font-variant-numeric:tabular-nums}
+.nums span.own{background:var(--pivot-bg);color:var(--pivot);font-weight:600}
+.pivots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pivots a{font:500 13px var(--f-mono);padding:5px 10px;border-radius:6px;border:1px solid var(--line);color:var(--fg);text-decoration:none;background:var(--surface)}
+.set{margin-top:18px;scroll-margin-top:12px}
+.set h3{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.set h3 .tag{font:400 12px var(--f-mono);color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;font:400 12.5px var(--f-mono);font-variant-numeric:tabular-nums;width:max-content;min-width:100%}
+th{font:500 11px var(--f-mono);color:var(--muted);text-align:center;padding:6px 0;background:var(--surface2);border-bottom:1px solid var(--line);letter-spacing:.02em}
+td{text-align:center;padding:4px 0;min-width:30px;border-bottom:1px solid var(--line)}
+td.p{background:var(--pivot-bg);color:var(--pivot);font-weight:600}
+td.e,th.e{padding:0;min-width:0;width:14px;background:var(--bg);border-bottom:0}
+td.rn{color:var(--muted);background:var(--surface2);min-width:28px;position:sticky;left:0}
+th.rn{position:sticky;left:0}
+tr:last-child td{border-bottom:0}
+.toast{margin-left:8px;font-size:13px;color:var(--muted)}
+textarea#tsv{width:100%;height:140px;margin-top:10px;font:12px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px}
+#draw{margin-top:0}
+.cells{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.cells input{width:64px;height:64px;text-align:center;font:600 28px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:0}
+.cells input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.cells input.ok{border-color:var(--accent);background:var(--pivot-bg)}
+.cells input.bad{border-color:var(--bad)}
+.dmsg{min-height:20px;margin-top:8px;font-size:13px;color:var(--muted)}
+.dmsg.err{color:var(--bad)}
+td.hit,.nums span.hit{background:var(--hit);color:var(--on-hit);font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sum span{background:var(--surface2);border-radius:6px;padding:4px 10px;font:500 12px var(--f-mono)}
+td.gw{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold)}
+td.gw.gl{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold),inset 3px 0 0 var(--gold)}
+td.gw.gr{box-shadow:inset 0 3px 0 var(--gold),inset 0 -3px 0 var(--gold),inset -3px 0 0 var(--gold)}
+.legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:26px;height:14px;border:3px solid var(--gold);border-radius:2px}
+table.gt{width:100%;min-width:520px}
+table.gt th,table.gt td{text-align:right;padding:7px 10px;min-width:0;font-size:13px}
+table.gt th:first-child,table.gt td:first-child{text-align:left}
+table.gt th small{display:block;font:400 10px var(--f-body);letter-spacing:0;color:var(--muted)}
+table.gt tr.cur td{background:var(--pivot-bg)}
+table.gt tr.cur td:first-child{font-weight:600}
+table.gt tr.row{cursor:pointer}
+.savebar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.savebar .f{display:flex;flex-direction:column;gap:4px;flex:1 1 220px;min-width:0}
+.savebar label{font:500 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.savebar input{font:500 14px var(--f-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:38px;width:100%}
+button.act[disabled]{opacity:.55;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--surface2);border-radius:8px;padding:10px 12px;min-width:0}
+.tile .v{font:600 20px var(--f-mono);font-variant-numeric:tabular-nums}
+.tile .l{font:500 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+table.cn{width:100%;min-width:680px}
+table.cn th{text-align:left;padding:6px 10px;white-space:nowrap}
+table.cn td{padding:5px 2px;min-width:0}
+/* Compteurs : style "tableau de bord à chiffres" rouge sombre et or, volontairement différent des pivots (vert-bleu). */
+#counter{border-top:4px solid #C99700}
+table.cn td.cc{width:8.5%;line-height:1.1;padding:8px 2px;background:var(--surface)}
+table.cn td.cc b{display:block;font:500 12px var(--f-mono);color:var(--muted);margin-bottom:4px}
+.odo{display:inline-block;min-width:34px;padding:3px 7px;border-radius:5px;background:linear-gradient(180deg,#0B3D22,#05201A);border:1px solid #1E6B45;
+  color:#F7C71E;font:600 15px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.odo.z{color:#8FA05A;background:#07281A;border-color:#185236}
+.odo.top{border-color:#F7C71E;box-shadow:0 0 0 2px #F7C71E55,inset 0 1px 0 rgba(255,255,255,.12)}
+.odo.tot{font-size:14px;min-width:44px}
+table.cn td.tt{padding:5px 10px;text-align:right}
+table.cn th[scope=row]{color:var(--muted)}
+#counter .tile{background:linear-gradient(180deg,#0B3D22,#07281A);border:1px solid #1E6B45}
+#counter .tile .l{color:#F1D98E}
+#counter .tile .v{color:#F7C71E}
+#counter button.sm[aria-pressed=true]{background:#14663A;border-color:#C99700;color:#F7C71E}
+.set h3 .tag.cnt{background:linear-gradient(180deg,#0B3D22,#07281A);color:#F7C71E;border:1px solid #1E6B45;border-radius:5px;padding:1px 8px;font:600 12px var(--f-mono)}
+.hist{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px}
+.hist .r{display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font:400 12.5px var(--f-mono);flex-wrap:wrap}
+.hist .r:last-child{border-bottom:0}
+.hist .r .lb{font:500 13px var(--f-body);min-width:90px}
+.hist .r .d{color:var(--muted);margin-left:auto}
+button.sm{font:500 12px var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:4px 10px;min-height:30px}
+button.sm[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button.danger{border-color:var(--bad);color:var(--bad)}
+@media (max-width:520px){h1{font-size:30px}.logo{width:76px;height:76px}header.brand{padding:14px 16px}.cells input{width:54px;height:56px;font-size:24px}}
+.sv{display:inline-block;min-width:34px;padding:3px 6px;border-radius:5px;background:var(--surface2);color:var(--fg);font:600 14px var(--f-mono);font-variant-numeric:tabular-nums}
+.sv.hot{background:var(--hit);color:var(--on-hit)}
+.sv.cold{background:var(--cold);color:var(--on-cold)}
+.sp{display:block;font:400 10px var(--f-mono);color:var(--muted);margin-top:2px}
+table.st{min-width:680px}
+.tile .v.sm2{font-size:15px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface2)}
+.chip i{font:500 11px var(--f-mono);color:var(--muted);font-style:normal}
+.chip b{font:600 15px var(--f-mono)}
+.chip small{font:400 11px var(--f-body);color:var(--muted)}
+.chip.pick{background:var(--hit);color:var(--on-hit);border-color:var(--hit)}
+.chip.pick i,.chip.pick small{color:inherit;opacity:.8}
+.warn{margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--hit);background:var(--surface2);font-size:13px}
+</style>
+<style>
+/* Base d'une page autonome (hors Claude) : marges nulles et zones sûres de l'écran du téléphone */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<div class="wrap">
+  <header class="brand">
+    <img class="logo" alt="Logo TSOME NE NYO" src="data:image/webp;base64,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" alt="Logo LOTO AZARAKOR" width="96" height="96">
+    <div class="bname">
+      <h1>TSOME NE NYO</h1>
+      <div class="tag">Loto 5 sur 90 · Modulo 9 · 2027</div>
+    </div>
+    <address class="addr">
+      <span>Tel.: +22890399015</span>
+      <span>Tel.: +22898708818</span>
+      <span class="city">LOME-TOGO</span>
+    </address>
+  </header>
+  <p class="note intro" id="intro"></p>
+  <section class="panel" id="draw" style="margin-bottom:14px">
+    <div class="row2"><div><h2>Saisie du tirage officiel</h2><p class="note" style="margin:4px 0 0">Tapez les 5 numéros à 2 chiffres (par exemple 07, 45, 90). Le curseur passe tout seul à la case suivante.</p></div>
+    <button class="alt" id="clear" type="button">Effacer</button></div>
+    <div class="cells" id="cells" role="group" aria-label="Tirage officiel, 5 numéros">
+      <input id="d0" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 1" placeholder="--">
+      <input id="d1" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 2" placeholder="--">
+      <input id="d2" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 3" placeholder="--">
+      <input id="d3" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 4" placeholder="--">
+      <input id="d4" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Numéro 5" placeholder="--">
+    </div>
+    <div class="dmsg" id="dmsg" role="status"></div>
+    <div class="savebar"><div class="f"><label for="dlabel">Nom du tirage (facultatif)</label><input id="dlabel" type="text" maxlength="40" autocomplete="off" placeholder="par exemple N°1341"></div>
+      <button class="act" id="savebtn" type="button" disabled>Enregistrer le tirage</button></div>
+  </section>
+  <section class="panel" id="gains" style="margin-bottom:14px" aria-live="polite"></section>
+  <section class="panel" id="counter" style="margin-bottom:14px"></section>
+  <section class="panel" id="stats" style="margin-bottom:14px"></section>
+  <section class="panel" id="import" style="margin-bottom:14px">
+    <h2>Importer des tirages</h2>
+    <p class="note" style="margin:4px 0 0">Collez les tirages, un par ligne : le numéro du tirage puis les 5 numéros, par exemple <b>N°1347 07 45 90 12 33</b>. Ou choisissez un fichier .csv ou .txt. Un tirage dont le numéro est déjà en mémoire est ignoré.</p>
+    <textarea id="imptxt" aria-label="Tirages à importer" placeholder="N°1347 07 45 90 12 33&#10;N°1348 02 18 51 64 88" style="width:100%;height:110px;margin-top:10px;font:12px var(--f-mono);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px"></textarea>
+    <div class="savebar"><div class="f"><label for="impfile">Fichier (.csv, .txt)</label><input id="impfile" type="file" accept=".csv,.txt,text/plain,text/csv"></div>
+      <button class="act" id="impbtn" type="button">Importer</button></div>
+    <div class="seg"><button class="alt" id="impbase" type="button">Recharger les tirages LOTO Diamant 2026 (N°1298 à N°1346)</button></div>
+    <div class="dmsg" id="impmsg" role="status"></div>
+  </section>
+  <div class="btns" id="btns" role="group" aria-label="Choix de la feuille"></div>
+  <section id="sheet" aria-live="polite"></section>
+</div>
+<script>
+//ENGINE-START
+const grp=n=>n%9||9;
+const GROUPS={};for(let g=1;g<=9;g++)GROUPS[g]=[];for(let n=1;n<=90;n++)GROUPS[grp(n)].push(n);
+const blocksOf=g=>[1,2,3,4,5,6,7,8,9].filter(h=>h!==g);
+// Fichier TSOME NE NYO 2027 : chaque pivot a 8 blocs (un par autre groupe) de 10 grilles. Une grille = le pivot + 4 numéros du groupe du bloc.
+// PAT[i] donne les 4 positions (0 à 9) prises dans le groupe du bloc, pour la grille n° i+1. Les 10 motifs sont les mêmes pour les 9 feuilles, tous les pivots et tous les blocs (vérifié sur les 7 200 grilles du fichier).
+const PAT=[[0,1,2,5],[1,2,3,6],[2,3,4,7],[3,4,5,8],[4,5,6,9],[0,5,6,7],[1,6,7,8],[2,7,8,9],[0,3,8,9],[0,1,4,9]];
+const NG=()=>10;                                  // grilles par bloc
+const STRIDE=()=>12;                              // lignes entre deux pivots dans la feuille (10 grilles + 2 lignes vides)
+function lineNums(p,h,i){const L=GROUPS[h],q=PAT[i];return [p,L[q[0]],L[q[1]],L[q[2]],L[q[3]]];}
+// Feuille complète comme dans Excel : 120 lignes x 90 colonnes (ligne 1 = les 90 numéros, grilles en A3:E12, I3:M12, ...)
+function sheetMatrix(g){
+  const M=Array.from({length:120},()=>Array(90).fill(null));
+  const order=GROUPS[g].concat(...blocksOf(g).map(h=>GROUPS[h]));
+  order.forEach((n,c)=>{M[0][c]=n;});
+  const hs=blocksOf(g);
+  GROUPS[g].forEach((p,k)=>{const r0=2+STRIDE()*k;
+    hs.forEach((h,bi)=>{for(let i=0;i<NG();i++){const l=lineNums(p,h,i);for(let j=0;j<5;j++)M[r0+i][8*bi+j]=l[j];}});});
+  return M;
+}
+//ENGINE-END
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur=1;let DRAW=null;
+function colName(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;}
+function optInfo(){return {n:10,tot:80,sheet:800,all:7200};}
+function renderOpt(){
+  const I=optInfo();document.getElementById('intro').textContent=`Touchez un bouton pour générer la feuille GROUPE correspondante : 10 pivots, 8 blocs de ${I.n} grilles de 5 numéros, soit ${I.sheet} grilles (${I.tot} par pivot).`;
+}
+function renderBtns(){renderOpt();
+  document.getElementById('btns').innerHTML=[1,2,3,4,5,6,7,8,9].map(g=>`<button class="gb" data-g="${g}" aria-pressed="${g===cur}"><span class="n">${g}</span><span>Générer la feuille GROUPE ${g}<small>${GROUPS[g][0]}, ${GROUPS[g][1]}, ${GROUPS[g][2]}… ${GROUPS[g][9]}</small></span></button>`).join('');
+}
+function renderSheet(){
+  const g=cur,hs=blocksOf(g);const CNT=counts();const CUR=DRAW?pivotWins(DRAW):null,CUM=MEM.length?winsCum():null;
+  const sets=GROUPS[g].map((p,k)=>{
+    const head=`<tr><th class="rn">#</th>${hs.map((h,bi)=>`${bi?'<th class="e"></th>':''}<th colspan="5">G-${p}-${h}</th>`).join('')}</tr>`;
+    const rows=Array.from({length:NG()},(_,i)=>`<tr><td class="rn">${i+1}</td>${hs.map((h,bi)=>{const L=lineNums(p,h,i),f=DRAW?L.filter(n=>DRAW.has(n)).length:0,w=f>=2;
+      return `${bi?'<td class="e"></td>':''}${L.map((n,j)=>`<td class="${(DRAW&&DRAW.has(n)?'hit':j===0?'p':'')+(w?' gw':'')+(w&&j===0?' gl':'')+(w&&j===4?' gr':'')}"${w?` title="${f} bons numéros = ${PAIRS_OF[f]} paire${PAIRS_OF[f]>1?'s':''}"`:''}>${n}</td>`).join('')}`;}).join('')}</tr>`).join('');
+    return `<div class="set" id="p${p}"><h3>Pivot ${p}<span class="tag">lignes ${3+STRIDE()*k} à ${2+NG()+STRIDE()*k} de la feuille</span>${MEM.length?`<span class="tag cnt">sorti ${CNT.c[p]} fois</span>`:''}${CUR?`<span class="tag cnt">${CUR[p]} grille${CUR[p]>1?'s':''} gagnante${CUR[p]>1?'s':''}</span>`:''}${CUM?`<span class="tag cnt">cumul : ${CUM[p]}</span>`:''}</h3><div class="scroll"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div></div>`;}).join('');
+  const own=GROUPS[g],all=own.concat(...hs.map(h=>GROUPS[h]));
+  document.getElementById('sheet').innerHTML=`<div class="panel"><div class="row2"><div><h2>Feuille GROUPE ${g}</h2><p class="note" style="margin:4px 0 0">10 pivots × 8 blocs × ${NG()} grilles = ${optInfo().sheet} grilles de 5 numéros. Le pivot est en couleur au début de chaque grille.</p></div>
+    <div><button class="act" id="copy">Copier pour Excel</button><span class="toast" id="toast" role="status"></span></div></div>
+    <div class="eyebrow" style="margin-top:14px">Ligne 1 de la feuille : les 90 numéros (groupe ${g} en premier)</div>
+    <div class="nums">${all.map((n,i)=>`<span class="${DRAW&&DRAW.has(n)?'hit':i<10?'own':''}">${n}</span>`).join('')}</div>
+    ${summary(g)}
+    <div class="pivots" aria-label="Aller au pivot">${own.map(p=>`<a href="#p${p}" data-p="${p}">${p}</a>`).join('')}</div>
+    <textarea id="tsv" hidden readonly aria-label="Texte à copier"></textarea></div>${sets}`;
+  renderGains();
+}
+const PAIRS_OF={5:10,4:6,3:3,2:1};        // 5 bons = 10 paires, 4 bons = 6, 3 bons = 3, 2 bons = 1
+function evalSheet(g){
+  const c={5:0,4:0,3:0,2:0};
+  for(const p of GROUPS[g])for(const h of blocksOf(g))for(let i=0;i<NG();i++){const f=lineNums(p,h,i).filter(n=>DRAW.has(n)).length;if(f>=2)c[f]++;}
+  const pairs=c[5]*10+c[4]*6+c[3]*3+c[2]*1;
+  return {c,pairs,grids:c[5]+c[4]+c[3]+c[2]};
+}
+function renderGains(){
+  const el=document.getElementById('gains');
+  if(!DRAW){el.innerHTML='<h2>Vérification des gains</h2><p class="note" style="margin:4px 0 0">Saisissez les 5 numéros du tirage officiel : les grilles gagnantes et leurs paires apparaîtront ici pour les 9 feuilles.</p>';return;}
+  const rows=[1,2,3,4,5,6,7,8,9].map(g=>{const r=evalSheet(g);
+    return `<tr class="row${g===cur?' cur':''}" data-gr="${g}"><td>GROUPE ${g}</td><td>${r.c[5]}</td><td>${r.c[4]}</td><td>${r.c[3]}</td><td>${r.c[2]}</td><td><b>${r.grids}</b></td><td><b>${r.pairs}</b></td></tr>`;}).join('');
+  const T=[1,2,3,4,5,6,7,8,9].map(evalSheet),sumG=T.reduce((a,r)=>a+r.grids,0),sumP=T.reduce((a,r)=>a+r.pairs,0);
+  el.innerHTML=`<div class="row2"><div><h2>Vérification des gains</h2><p class="note" style="margin:4px 0 0">Tirage ${[...DRAW].map(n=>String(n).padStart(2,'0')).join(' ')} : une grille gagne une paire pour chaque couple de numéros du tirage qu'elle contient.</p></div><span class="legend"><i></i>grille gagnante</span></div>
+    <div class="scroll" style="margin-top:12px"><table class="gt"><thead><tr><th>Feuille</th><th>5 bons<small>10 paires</small></th><th>4 bons<small>6 paires</small></th><th>3 bons<small>3 paires</small></th><th>2 bons<small>1 paire</small></th><th>Grilles gagnantes</th><th>Total paires</th></tr></thead>
+    <tbody>${rows}<tr><td><b>Les 9 feuilles</b></td><td colspan="4"></td><td><b>${sumG}</b></td><td><b>${sumP}</b></td></tr></tbody></table></div>`;
+}
+function summary(g){
+  if(!DRAW)return '<p class="note" style="margin-top:12px">Saisissez le tirage officiel ci-dessus pour repérer ses numéros dans les grilles.</p>';
+  const r=evalSheet(g);
+  return `<div class="sum" aria-label="Grilles gagnantes de cette feuille">${[5,4,3,2].map(k=>`<span>${r.c[k]} grille${r.c[k]>1?'s':''} à ${k} bons = ${r.c[k]*PAIRS_OF[k]} paire${r.c[k]*PAIRS_OF[k]>1?'s':''}</span>`).join('')}<span><b>Total : ${r.pairs} paire${r.pairs>1?'s':''}</b></span></div>`;
+}
+function tsv(g){return sheetMatrix(g).map(r=>{let e=r.length;while(e>0&&r[e-1]===null)e--;return r.slice(0,e).map(v=>v===null?'':v).join('\t');}).join('\n');}
+document.addEventListener('click',e=>{
+  const gr=e.target.closest('tr[data-gr]');
+  if(gr){cur=+gr.dataset.gr;renderBtns();renderSheet();window.scrollTo({top:document.getElementById('sheet').offsetTop-10});return;}
+  const b=e.target.closest('.gb');
+  if(b){cur=+b.dataset.g;renderBtns();renderSheet();window.scrollTo({top:document.getElementById('sheet').offsetTop-10});return;}
+  const a=e.target.closest('.pivots a');
+  if(a){e.preventDefault();const el=document.getElementById('p'+a.dataset.p);if(el)el.scrollIntoView({block:'start'});return;}
+  if(e.target.id==='copy'){
+    const text=tsv(cur),toast=document.getElementById('toast'),ta=document.getElementById('tsv');
+    const fallback=()=>{ta.hidden=false;ta.value=text;ta.focus();ta.select();toast.textContent='Texte sélectionné : faites Copier (Ctrl+C ou Cmd+C), puis collez en A1 dans Excel.';};
+    try{navigator.clipboard.writeText(text).then(()=>{toast.textContent='Copié. Collez en A1 dans une feuille Excel vide.';ta.hidden=true;},fallback);}catch(err){fallback();}
+  }
+});
+// ---- Mémoire : compteur de sorties des pivots (un pivot sort quand il fait partie du tirage officiel enregistré)
+const BASE=[["N°1298",[73,11,3,87,52]],["N°1299",[25,70,21,11,83]],["N°1300",[66,5,81,14,45]],["N°1301",[65,57,47,77,27]],["N°1302",[69,37,52,26,85]],["N°1303",[29,64,25,15,34]],["N°1304",[20,8,58,82,47]],["N°1305",[15,86,74,62,78]],["N°1306",[90,88,24,47,51]],["N°1307",[24,3,25,73,85]],["N°1308",[72,48,52,82,90]],["N°1309",[40,29,80,47,68]],["N°1310",[36,6,48,10,42]],["N°1311",[22,63,32,12,71]],["N°1312",[86,89,68,10,46]],["N°1313",[87,6,40,10,20]],["N°1314",[1,15,72,35,83]],["N°1315",[55,4,15,32,58]],["N°1316",[10,84,33,88,54]],["N°1317",[89,79,67,27,59]],["N°1318",[72,78,26,3,4]],["N°1319",[89,52,75,86,44]],["N°1320",[85,22,7,10,83]],["N°1321",[50,56,6,21,13]],["N°1322",[60,40,30,59,41]],["N°1323",[68,72,19,56,44]],["N°1324",[60,85,87,14,17]],["N°1325",[4,28,10,80,85]],["N°1326",[86,48,64,18,57]],["N°1327",[70,20,33,75,17]],["N°1328",[64,89,30,67,15]],["N°1329",[75,41,50,36,52]],["N°1330",[56,80,54,31,3]],["N°1331",[47,10,87,80,28]],["N°1332",[60,46,7,89,18]],["N°1333",[38,57,35,53,83]],["N°1334",[82,60,26,35,79]],["N°1335",[75,71,34,68,88]],["N°1336",[13,77,78,20,81]],["N°1337",[63,17,26,43,11]],["N°1338",[8,48,7,45,43]],["N°1339",[44,27,26,24,40]],["N°1340",[2,19,86,34,25]],["N°1341",[32,14,90,29,42]],["N°1342",[30,1,39,29,73]],["N°1343",[26,1,34,61,53]],["N°1344",[1,46,15,43,6]],["N°1345",[12,49,25,77,80]],["N°1346",[22,45,18,90,27]]];   // LOTO Diamant 2026 : N°1298 à N°1346
+let MEM=[];try{const raw=localStorage.getItem('tsome2027-memoire-v1');MEM=raw===null?BASE.map(([label,n],i)=>({label,n:n.slice(),t:i})):(JSON.parse(raw)||[]);if(raw===null)localStorage.setItem('tsome2027-memoire-v1',JSON.stringify(MEM));}catch(e){MEM=BASE.map(([label,n],i)=>({label,n:n.slice(),t:i}));}
+const saveMem=()=>{try{localStorage.setItem('tsome2027-memoire-v1',JSON.stringify(MEM));}catch(e){}};
+let lastSavedKey=MEM.length?MEM[MEM.length-1].n.slice().sort((a,b)=>a-b).join('-'):null;
+let confirmClear=false;
+function counts(){const c=Array(91).fill(0),last=Array(91).fill(-1);MEM.forEach((d,i)=>d.n.forEach(n=>{c[n]++;last[n]=i;}));return {c,last};}
+const keyOf=s=>s?[...s].sort((a,b)=>a-b).join('-'):null;
+const pad=n=>String(n).padStart(2,'0');
+function updateSave(){
+  const b=document.getElementById('savebtn');if(!b)return;
+  if(!DRAW){b.disabled=true;b.textContent='Enregistrer le tirage';}
+  else if(keyOf(DRAW)===lastSavedKey){b.disabled=true;b.textContent='Tirage enregistré';}
+  else{b.disabled=false;b.textContent='Enregistrer le tirage';}
+}
+let cmetric='sorties';                          // 'sorties' | 'cumul' | 'cours'
+const WCACHE={};
+function pivotWins(draw){                         // grilles gagnantes (2 bons numéros ou plus) de chaque pivot, sur ses 80 ou 480 grilles
+  const key=[...draw].sort((a,b)=>a-b).join('-');if(WCACHE[key])return WCACHE[key];
+  const s=new Set(draw),w=Array(91).fill(0);
+  for(let n=1;n<=90;n++)for(const h of blocksOf(grp(n)))for(let i=0;i<NG();i++){let f=0;for(const x of lineNums(n,h,i))if(s.has(x))f++;if(f>=2)w[n]++;}
+  return WCACHE[key]=w;
+}
+function winsCum(){const tt=Array(91).fill(0);MEM.forEach(d=>{const w=pivotWins(d.n);for(let n=1;n<=90;n++)tt[n]+=w[n];});return tt;}
+function renderCounter(){
+  const el=document.getElementById('counter');const {c,last}=counts();const N=MEM.length,m=cmetric;
+  const vals=m==='sorties'?c:m==='cumul'?winsCum():(DRAW?pivotWins(DRAW):Array(91).fill(0));
+  const max=Math.max(1,...vals.slice(1));
+  const total=vals.slice(1).reduce((a,v)=>a+v,0);
+  const best=vals.slice(1).reduce((a,v,i)=>v>a.v?{v,n:i+1}:a,{v:0,n:0});
+  const zero=vals.slice(1).filter(v=>v===0).length;
+  const plural=(k,w)=>k+' '+w+(k>1?'s':'');
+  const rows=[1,2,3,4,5,6,7,8,9].map(g=>{
+    const tot=GROUPS[g].reduce((a,n)=>a+vals[n],0);
+    return `<tr><th scope="row">GROUPE ${g}</th>${GROUPS[g].map(n=>{const k=vals[n];
+      const tip=m==='sorties'?(k?`Pivot ${n} : sorti ${k} fois, dernière sortie : ${esc(MEM[last[n]].label)}, écart ${N-1-last[n]} tirage(s)`:`Pivot ${n} : jamais sorti`):`Pivot ${n} : ${plural(k,'grille')} gagnante${k>1?'s':''} sur ${m==='cumul'?optInfo().tot*N:optInfo().tot}`;
+      return `<td class="cc" title="${tip}"><b>${pad(n)}</b><span class="odo ${k?'':'z'}${k&&k===max?' top':''}">${k}</span></td>`;}).join('')}<td class="tt"><span class="odo tot${tot?'':' z'}">${tot}</span></td></tr>`;}).join('');
+  const hist=N?MEM.slice().reverse().map((d,ri)=>{const i=N-1-ri;const w=pivotWins(d.n).slice(1).reduce((a,v)=>a+v,0);return `<div class="r"><span class="lb">${esc(d.label)}</span><span>${d.n.map(pad).join(' ')}</span><span>${w} grille${w>1?'s':''} gagnante${w>1?'s':''}</span><span class="d">${new Date(d.t).toLocaleDateString('fr-FR')}</span><button class="sm" data-del="${i}" aria-label="Supprimer ${esc(d.label)}">Supprimer</button></div>`;}).join(''):'';
+  const T={sorties:['Pivot le plus sorti','Pivots jamais sortis','Chaque tirage enregistré ajoute 1 au compteur des 5 numéros sortis.','numéro et nombre de sorties'],
+           cumul:['Pivot en tête','Pivots sans grille gagnante',`Pour chaque pivot : total, sur tous les tirages enregistrés, de ses grilles gagnantes (2 bons numéros ou plus, sur ${optInfo().tot} grilles par tirage).`,'numéro et grilles gagnantes cumulées'],
+           cours:['Pivot en tête','Pivots sans grille gagnante',`Pour chaque pivot : nombre de ses ${optInfo().tot} grilles gagnantes (2 bons numéros ou plus) pour le tirage saisi ci-dessus.`,'numéro et grilles gagnantes du tirage saisi']}[m];
+  const seg=[['sorties','Sorties du pivot'],['cumul','Grilles gagnantes · cumul'],['cours','Grilles gagnantes · tirage saisi']].map(([k,l])=>`<button class="sm" data-act2="cm" data-m="${k}" aria-pressed="${m===k}">${l}</button>`).join('');
+  const t1=m==='sorties'?['Tirages enregistrés',N]:['Grilles gagnantes (total)',total];
+  const bestTxt=best.v?pad(best.n)+' · '+best.v+(m==='sorties'?' fois':' grille'+(best.v>1?'s':'')):'-';
+  el.innerHTML=`<div class="row2"><div><h2>Compteur des pivots</h2><p class="note" style="margin:4px 0 0">${T[2]} La mémoire reste dans ce navigateur.</p></div>
+    <div>${confirmClear?`<span class="note">Effacer toute la mémoire ? </span><button class="sm danger" data-act2="clearyes">Oui, effacer</button> <button class="sm" data-act2="clearno">Annuler</button>`:`<button class="sm" data-act2="clearask"${N?'':' disabled'}>Tout effacer</button>`}</div></div>
+    <div class="seg" role="group" aria-label="Type de compteur">${seg}</div>
+    <div class="tiles"><div class="tile"><div class="l">${t1[0]}</div><div class="v">${t1[1]}</div></div>
+      <div class="tile"><div class="l">${T[0]}</div><div class="v">${bestTxt}</div></div>
+      <div class="tile"><div class="l">${T[1]}</div><div class="v">${(m==='cours'&&!DRAW)||(m!=='sorties'&&m==='cumul'&&!N)?90:zero} / 90</div></div>
+      ${m==='sorties'?'':`<div class="tile"><div class="l">Tirages enregistrés</div><div class="v">${N}</div></div>`}</div>
+    ${m==='cours'&&!DRAW?'<p class="note" style="margin-top:12px">Saisissez les 5 numéros du tirage officiel pour voir les grilles gagnantes de chaque pivot.</p>':''}
+    <div class="scroll" style="margin-top:12px"><table class="cn"><thead><tr><th>Groupe</th><th colspan="10">Les 10 pivots du groupe : ${T[3]}</th><th style="text-align:right">Total</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${N?`<div class="eyebrow" style="margin-top:14px">Tirages enregistrés</div><div class="hist">${hist}</div>`:'<p class="note" style="margin-top:12px">Aucun tirage enregistré. Saisissez le tirage officiel puis touchez « Enregistrer le tirage ».</p>'}`;
+}
+// ---- Analyse des numéros : écart, fréquence, chauds, froids, prédiction (d'après les tirages enregistrés)
+let smetric='ecart',swin=10;
+const EXPECTED_GAP=18;                           // 90 numéros / 5 tirés : un numéro sort en moyenne tous les 18 tirages
+function numStats(draws,W){
+  const N=draws.length,c=Array(91).fill(0),last=Array(91).fill(-1),win=Array(91).fill(0);
+  draws.forEach((d,i)=>d.n.forEach(n=>{c[n]++;last[n]=i;if(i>=N-W)win[n]++;}));
+  const gap=Array(91).fill(0);for(let n=1;n<=90;n++)gap[n]=last[n]<0?N:N-1-last[n];
+  return {N,c,last,win,gap};
+}
+function pctRank(arr){                            // rang en centile (0 à 1) de chaque numéro, ex aequo = rang moyen
+  const idx=Array.from({length:90},(_,i)=>i+1).sort((a,b)=>arr[a]-arr[b]),r=Array(91).fill(0);
+  for(let i=0;i<90;){let j=i;while(j+1<90&&arr[idx[j+1]]===arr[idx[i]])j++;const v=(i+j)/2/89;for(let k=i;k<=j;k++)r[idx[k]]=v;i=j+1;}
+  return r;
+}
+function scoreAll(draws,W){                       // note de 0 à 100 : fréquence 35 %, chaleur récente 40 %, retard 25 %
+  const S=numStats(draws,W),rf=pctRank(S.c),rh=pctRank(S.win),rg=pctRank(S.gap);
+  const sc=Array(91).fill(0);for(let n=1;n<=90;n++)sc[n]=Math.round(100*(0.35*rf[n]+0.40*rh[n]+0.25*rg[n]));
+  return {S,sc};
+}
+function topList(vals,cmp,k){return Array.from({length:90},(_,i)=>i+1).sort((a,b)=>cmp(a,b)||a-b).slice(0,k);}
+function backtest(draws,W){
+  let t=0,hits=0,any=0;
+  for(let i=6;i<draws.length;i++){
+    const {sc,S}=scoreAll(draws.slice(0,i),W);
+    const top=topList(sc,(a,b)=>sc[b]-sc[a]||S.gap[b]-S.gap[a],5),set=new Set(draws[i].n);
+    const h=top.filter(n=>set.has(n)).length;t++;hits+=h;if(h>0)any++;
+  }
+  return {t,avg:t?hits/t:0,any};
+}
+function renderStats(){
+  const el=document.getElementById('stats');if(!el)return;
+  const N=MEM.length,m=smetric,W=swin;
+  const tabs=[['ecart','Écart'],['freq','Fréquence'],['chaud','Chauds'],['froid','Froids'],['pred','Prédiction']].map(([k,l])=>`<button class="sm" data-act3="m" data-m="${k}" aria-pressed="${m===k}">${l}</button>`).join('');
+  const wins=[5,10,20].map(w=>`<button class="sm" data-act3="w" data-w="${w}" aria-pressed="${W===w}">${w} derniers</button>`).join('');
+  const head=`<div class="row2"><div><h2>Analyse des numéros</h2><p class="note" style="margin:4px 0 0">Calculée sur les ${N} tirage${N>1?'s':''} enregistré${N>1?'s':''} ci-dessus. Chaque numéro est aussi un pivot.</p></div></div>
+    <div class="seg" role="group" aria-label="Type d'analyse">${tabs}</div>`;
+  if(N<2){el.innerHTML=head+`<p class="note" style="margin-top:12px">Enregistrez au moins 2 tirages (bouton « Enregistrer le tirage ») pour voir l'analyse. Plus il y a de tirages, plus elle est utile.</p>`;return;}
+  const S=numStats(MEM,W),{c,win,gap,last}=S;let vals,cls,best,ranked,tiles,expl,tipf,sub='';
+  const P=m==='pred'?scoreAll(MEM,W):null;
+  if(m==='ecart'){vals=gap;ranked=topList(gap,(a,b)=>gap[b]-gap[a],10);cls=n=>ranked.includes(n)?'cold':'';
+    const avg=gap.slice(1).reduce((a,v)=>a+v,0)/90,over=gap.slice(1).filter(v=>v>EXPECTED_GAP).length,nv=c.slice(1).filter(v=>v===0).length;
+    tiles=[['Plus grand écart',gap[ranked[0]]+' · n° '+pad(ranked[0])],['Écart moyen',avg.toFixed(1)],['Au-delà de '+EXPECTED_GAP+' tirages',over+' numéros'],['Jamais sortis',nv+' / 90']];
+    expl=`Écart = nombre de tirages écoulés depuis la dernière sortie du numéro (0 = sorti au dernier tirage). Un numéro sort en moyenne tous les ${EXPECTED_GAP} tirages. En bleu : les 10 plus grands écarts.`;
+    tipf=n=>c[n]?`N° ${n} : écart ${gap[n]}, dernière sortie : ${esc(MEM[last[n]].label)}`:`N° ${n} : jamais sorti sur ${N} tirages`;}
+  else if(m==='freq'){vals=c;ranked=topList(c,(a,b)=>c[b]-c[a]||gap[a]-gap[b],10);cls=n=>ranked.includes(n)?'hot':'';
+    const avg=5*N/90;
+    tiles=[['Plus fréquent',c[ranked[0]]+' fois · n° '+pad(ranked[0])],['Fréquence moyenne',avg.toFixed(1)+' fois'],['Moins fréquent',Math.min(...c.slice(1))+' fois'],['Tirages',N]];
+    expl=`Fréquence = nombre de sorties du numéro sur tous les tirages enregistrés (pourcentage = sorties ÷ tirages). En moyenne chaque numéro sort ${avg.toFixed(1)} fois. En orange : les 10 plus fréquents.`;
+    tipf=n=>`N° ${n} : ${c[n]} sortie${c[n]>1?'s':''} sur ${N} tirages (${(100*c[n]/N).toFixed(0)} %)`;sub=n=>(100*c[n]/N).toFixed(0)+'%';}
+  else if(m==='chaud'){vals=win;ranked=topList(win,(a,b)=>win[b]-win[a]||gap[a]-gap[b],10);cls=n=>ranked.includes(n)&&win[n]>0?'hot':'';
+    const act=win.slice(1).filter(v=>v>0).length;
+    tiles=[['Numéro le plus chaud',win[ranked[0]]+' fois · n° '+pad(ranked[0])],['Sortis dans les '+Math.min(W,N)+' derniers',act+' / 90'],['Sortis 2 fois ou plus',win.slice(1).filter(v=>v>1).length+' numéros'],['Tirages',N]];
+    expl=`Chaud = numéro sorti souvent dans les ${W} derniers tirages (à égalité, le plus récent d'abord). Le chiffre est le nombre de sorties dans cette période. En orange : les 10 plus chauds.`;
+    tipf=n=>`N° ${n} : ${win[n]} sortie${win[n]>1?'s':''} dans les ${Math.min(W,N)} derniers tirages`;}
+  else if(m==='froid'){vals=gap;ranked=topList(gap,(a,b)=>win[a]-win[b]||gap[b]-gap[a],10);cls=n=>ranked.includes(n)?'cold':'';
+    const nw=win.slice(1).filter(v=>v===0).length;
+    tiles=[['Numéro le plus froid',gap[ranked[0]]+' tirages · n° '+pad(ranked[0])],['Absents des '+Math.min(W,N)+' derniers',nw+' / 90'],['Jamais sortis',c.slice(1).filter(v=>v===0).length+' / 90'],['Tirages',N]];
+    expl=`Froid = numéro absent des ${W} derniers tirages, avec le plus long écart en premier. Le chiffre est l'écart (tirages depuis la dernière sortie). En bleu : les 10 plus froids.`;
+    tipf=n=>`N° ${n} : ${win[n]} sortie dans les ${Math.min(W,N)} derniers tirages, écart ${gap[n]}`;}
+  else{const sc=P.sc;vals=sc;ranked=topList(sc,(a,b)=>sc[b]-sc[a]||gap[b]-gap[a],10);cls=n=>ranked.slice(0,5).includes(n)?'hot':'';
+    const bt=backtest(MEM,W),rnd=25/90;
+    tiles=[['Sélection du moment',ranked.slice(0,5).map(pad).join(' ')],['Note du n° '+pad(ranked[0]),sc[ranked[0]]+' / 100'],['Test sur le passé',bt.t?bt.avg.toFixed(2)+' bon / tirage':'trop peu de tirages'],['Hasard pur',rnd.toFixed(2)+' bon / tirage']];
+    expl=`Prédiction = classement des numéros par une note de 0 à 100 : fréquence 35 %, chaleur sur les ${W} derniers tirages 40 %, retard (écart) 25 %. En orange : la sélection des 5 meilleures notes.`;
+    tipf=n=>`N° ${n} : note ${sc[n]} / 100 (sorties ${c[n]}, ${win[n]} récentes, écart ${gap[n]})`;
+    sub=null;P.bt=bt;}
+  const rowsT=[1,2,3,4,5,6,7,8,9].map(g=>`<tr><th scope="row">GROUPE ${g}</th>${GROUPS[g].map(n=>`<td class="cc" title="${tipf(n)}"><b>${pad(n)}</b><span class="sv ${cls(n)}">${vals[n]}</span>${typeof sub==='function'?`<small class="sp">${sub(n)}</small>`:''}</td>`).join('')}</tr>`).join('');
+  const chips=ranked.map((n,i)=>`<span class="chip${m==='pred'&&i<5?' pick':''}" title="${tipf(n)}"><i>${i+1}</i><b>${pad(n)}</b><small>${m==='pred'?vals[n]+'/100':m==='freq'?vals[n]+' fois':m==='chaud'?vals[n]+' fois':'écart '+gap[n]}</small></span>`).join('');
+  const useW=(m==='chaud'||m==='froid'||m==='pred')?`<div class="seg" role="group" aria-label="Période récente"><span class="note" style="align-self:center">Période récente :</span>${wins}</div>`:'';
+  const warn=m==='pred'?`<div class="warn" role="note"><b>À savoir.</b> Le tirage est un hasard : à chaque tirage, les 90 numéros ont la même chance (5 sur 90). Ce classement ne fait que résumer l'historique enregistré, il ne peut pas garantir un résultat. ${P.bt.t?`Pour vérifier honnêtement : sur les ${P.bt.t} derniers tirages, la sélection de 5 numéros (calculée à chaque fois avec les tirages précédents seulement) a trouvé en moyenne ${P.bt.avg.toFixed(2)} bon numéro par tirage (au moins un bon dans ${P.bt.any} tirages), contre ${(25/90).toFixed(2)} pour le hasard pur.`:'Enregistrez au moins 7 tirages pour voir ce test sur le passé.'}</div>`:'';
+  el.innerHTML=head+useW+`<p class="note" style="margin-top:10px">${expl}</p>
+    <div class="tiles">${tiles.map(([l,v])=>`<div class="tile"><div class="l">${l}</div><div class="v sm2">${v}</div></div>`).join('')}</div>
+    <div class="eyebrow" style="margin-top:14px">${m==='pred'?'Les 10 meilleures notes (les 5 premières = sélection)':'Les 10 premiers'}</div><div class="chips">${chips}</div>${warn}
+    <div class="scroll" style="margin-top:12px"><table class="cn st"><thead><tr><th>Groupe</th><th colspan="10">Les 90 numéros : ${m==='ecart'||m==='froid'?'écart':m==='freq'?'sorties':m==='chaud'?'sorties récentes':'note sur 100'}</th></tr></thead><tbody>${rowsT}</tbody></table></div>`;
+}
+{const _rc=renderCounter;renderCounter=function(){_rc();renderStats();};}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act3]');if(!a)return;
+  if(a.dataset.act3==='m')smetric=a.dataset.m;else if(a.dataset.act3==='w')swin=+a.dataset.w;
+  renderStats();
+});
+function saveDraw(){
+  if(!DRAW||keyOf(DRAW)===lastSavedKey)return;
+  const lab=document.getElementById('dlabel');
+  MEM.push({label:(lab.value.trim()||nextLabel()),n:[...DRAW],t:Date.now()});
+  lastSavedKey=keyOf(DRAW);saveMem();lab.value='';confirmClear=false;
+  renderCounter();updateSave();renderSheet();
+  dmsg.className='dmsg';dmsg.textContent='Tirage enregistré : '+MEM.length+' tirage'+(MEM.length>1?'s':'')+' en mémoire.';
+}
+document.getElementById('savebtn').addEventListener('click',saveDraw);
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){MEM.splice(+d.dataset.del,1);saveMem();lastSavedKey=null;renderCounter();updateSave();renderSheet();return;}
+  const a=e.target.closest('[data-act2]');
+  if(!a)return;
+  if(a.dataset.act2==='cm')cmetric=a.dataset.m;
+  else if(a.dataset.act2==='clearask')confirmClear=true;
+  else if(a.dataset.act2==='clearno')confirmClear=false;
+  else if(a.dataset.act2==='clearyes'){MEM=[];saveMem();lastSavedKey=null;confirmClear=false;renderSheet();}
+  renderCounter();updateSave();
+});
+// ---- Importation de tirages (texte collé, fichier .csv/.txt, ou les tirages LOTO Diamant 2026 intégrés)
+const numOf=l=>{const m=/^N°\s*(\d+)$/i.exec(String(l).trim());return m?+m[1]:null;};
+function nextLabel(){for(let i=MEM.length-1;i>=0;i--){const k=numOf(MEM[i].label);if(k!==null)return 'N°'+(k+1);}return 'Tirage '+(MEM.length+1);}
+function parseDraws(text){
+  const out=[],errs=[];
+  text.split(/\r?\n/).forEach((raw,ln)=>{
+    let line=raw.trim();if(!line)return;
+    line=line.replace(/\b\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}\b/g,' ');            // dates ignorées
+    let label=null;const m=/N°\s*(\d+)/i.exec(line);
+    if(m){label='N°'+m[1];line=line.replace(m[0],' ');}
+    let nums=(line.match(/\d+/g)||[]).map(Number);
+    if(label===null&&nums.length===6&&nums[0]>90){label='N°'+nums[0];nums=nums.slice(1);}
+    if(nums.length!==5||nums.some(n=>n<1||n>90)||new Set(nums).size!==5){errs.push('ligne '+(ln+1)+' : « '+raw.trim().slice(0,40)+' »');return;}
+    out.push({label,n:nums});
+  });
+  return {out,errs};
+}
+function mergeDraws(list){
+  const labs=new Set(MEM.map(d=>String(d.label).trim().toLowerCase())),keys=new Set(MEM.map(d=>keyOf(d.n)));
+  let added=0,skipped=0;
+  for(const d of list){
+    const lab=d.label,k=keyOf(d.n);
+    if(lab?labs.has(lab.toLowerCase()):keys.has(k)){skipped++;continue;}
+    MEM.push({label:lab||('Import '+(MEM.length+1)),n:d.n.slice(),t:Date.now()});
+    if(lab)labs.add(lab.toLowerCase());keys.add(k);added++;
+  }
+  if(added&&MEM.every(d=>numOf(d.label)!==null))MEM.sort((a,b)=>numOf(a.label)-numOf(b.label));   // ordre chronologique par numéro de tirage
+  lastSavedKey=MEM.length?keyOf(MEM[MEM.length-1].n):null;
+  saveMem();confirmClear=false;renderCounter();updateSave();renderSheet();
+  return {added,skipped};
+}
+function impReport(r,errs){
+  const el=document.getElementById('impmsg');
+  el.className='dmsg'+(errs.length&&!r.added?' err':'');
+  el.textContent=r.added+' tirage'+(r.added>1?'s':'')+' ajouté'+(r.added>1?'s':'')+', '+r.skipped+' déjà présent'+(r.skipped>1?'s':'')+(errs.length?', '+errs.length+' ligne'+(errs.length>1?'s':'')+' refusée'+(errs.length>1?'s':'')+' ('+errs.slice(0,3).join(' ; ')+(errs.length>3?' …':'')+')':'')+'. '+MEM.length+' tirage'+(MEM.length>1?'s':'')+' en mémoire.';
+}
+document.getElementById('impbtn').addEventListener('click',()=>{
+  const ta=document.getElementById('imptxt'),{out,errs}=parseDraws(ta.value);
+  if(!out.length&&!errs.length){const el=document.getElementById('impmsg');el.className='dmsg err';el.textContent='Rien à importer : collez des tirages ou choisissez un fichier.';return;}
+  const r=mergeDraws(out);impReport(r,errs);if(!errs.length)ta.value='';
+});
+document.getElementById('impfile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{document.getElementById('imptxt').value=String(rd.result||'');e.target.value='';};rd.readAsText(f);
+});
+document.getElementById('impbase').addEventListener('click',()=>{const r=mergeDraws(BASE.map(([label,n])=>({label,n:n.slice()})));impReport(r,[]);});
+// ---- Saisie du tirage officiel : 5 cases à 2 chiffres, passage automatique à la case suivante
+const cells=[0,1,2,3,4].map(i=>document.getElementById('d'+i));
+const dmsg=document.getElementById('dmsg');
+function readDraw(){
+  const vals=cells.map(c=>c.value);
+  const nums=vals.map(v=>v.length===2?+v:null);
+  const inv=nums.map(n=>n!==null&&(n<1||n>90));
+  const dup=nums.map((n,i)=>n!==null&&nums.some((m,j)=>j!==i&&m===n));
+  cells.forEach((c,i)=>{c.classList.toggle('bad',inv[i]||dup[i]);c.classList.toggle('ok',nums[i]!==null&&!inv[i]&&!dup[i]);});
+  let prev=DRAW;
+  if(nums.every(n=>n!==null)&&!inv.some(Boolean)&&!dup.some(Boolean)){DRAW=new Set(nums);dmsg.className='dmsg';dmsg.textContent='Tirage pris en compte : '+nums.map(n=>String(n).padStart(2,'0')).join(' ')+'.';}
+  else{DRAW=null;
+    if(inv.some(Boolean)){dmsg.className='dmsg err';dmsg.textContent='Chaque numéro doit être entre 01 et 90.';}
+    else if(dup.some(Boolean)){dmsg.className='dmsg err';dmsg.textContent='Un numéro apparaît deux fois : les 5 numéros doivent être différents.';}
+    else{dmsg.className='dmsg';dmsg.textContent=vals.filter(v=>v.length===2).length+' numéro(s) sur 5 saisi(s).';}}
+  try{localStorage.setItem('tsome2027-tirage-officiel',JSON.stringify(vals));}catch(e){}
+  updateSave();
+  const changed=(prev&&[...prev].sort().join()!==(DRAW?[...DRAW].sort().join():''))||(!prev&&DRAW);
+  if(changed||(prev&&!DRAW)){renderSheet();renderCounter();}
+}
+function fillFrom(i,digits){          // répartit des chiffres sur les cases à partir de la case i (collage de plusieurs numéros)
+  let k=i;
+  for(let p=0;p+0<digits.length&&k<5;p+=2,k++)cells[k].value=digits.slice(p,p+2);
+  cells[Math.min(k,4)].focus();
+  const last=Math.min(k,4);if(cells[last])cells[last].select();
+}
+cells.forEach((c,i)=>{
+  c.addEventListener('input',()=>{
+    const d=c.value.replace(/\D/g,'');
+    if(d.length>2){c.value=d.slice(0,2);fillFrom(i+1,d.slice(2));}
+    else c.value=d;
+    readDraw();
+    if(c.value.length===2&&!c.classList.contains('bad')&&i<4){cells[i+1].focus();cells[i+1].select();}
+  });
+  c.addEventListener('keydown',e=>{
+    if(/^[0-9]$/.test(e.key)&&c.value.length>=2&&c.selectionStart===c.selectionEnd)c.value='';   // case pleine : le nouveau chiffre remplace le numéro
+    if(e.key==='Backspace'&&c.value===''&&i>0){e.preventDefault();cells[i-1].focus();cells[i-1].value=cells[i-1].value.slice(0,-1);readDraw();}
+    else if(e.key==='ArrowLeft'&&i>0&&c.selectionStart===0){e.preventDefault();cells[i-1].focus();}
+    else if(e.key==='ArrowRight'&&i<4&&c.selectionStart===c.value.length){e.preventDefault();cells[i+1].focus();}
+    else if((e.key===' '||e.key===','||e.key==='Enter')&&c.value.length===1){   // un seul chiffre : complète par un zéro devant
+      e.preventDefault();c.value='0'+c.value;readDraw();if(i<4){cells[i+1].focus();cells[i+1].select();}}
+    else if((e.key===' '||e.key==='Enter')&&c.value.length===2&&i<4){e.preventDefault();cells[i+1].focus();cells[i+1].select();}
+  });
+  c.addEventListener('focus',()=>c.select());
+  c.addEventListener('mouseup',e=>{if(c.value.length)e.preventDefault();});
+  c.addEventListener('paste',e=>{
+    const txt=(e.clipboardData||window.clipboardData).getData('text');
+    const parts=txt.split(/[^0-9]+/).filter(Boolean);
+    if(parts.length>1||txt.replace(/\D/g,'').length>2){
+      e.preventDefault();
+      const digits=parts.length>1?parts.map(p=>p.padStart(2,'0').slice(-2)).join(''):txt.replace(/\D/g,'');
+      fillFrom(i,digits);readDraw();}
+  });
+});
+document.getElementById('clear').addEventListener('click',()=>{cells.forEach(c=>{c.value='';c.classList.remove('ok','bad');});readDraw();cells[0].focus();});
+try{const sv=JSON.parse(localStorage.getItem('tsome2027-tirage-officiel')||'null');if(Array.isArray(sv)&&sv.length===5)sv.forEach((v,i)=>{cells[i].value=String(v||'').replace(/\D/g,'').slice(0,2);});}catch(e){}
+readDraw();
+renderCounter();
+renderBtns();renderSheet();
+</script>
+
+<script>
+// Fonctionnement hors ligne : le service worker garde l'application en mémoire sur le téléphone
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script>
+</body>
+</html>
